@@ -14,9 +14,8 @@ concurrency:
 
 jobs:
   release:
-    # Only start the job for issues opened by trusted users.
-    # The action also checks the user has write permission.
-    if: contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    # We don't filter on author_association: it is reported as CONTRIBUTOR for private members of the organization.
+    # The action checks the user has write permission.
     runs-on: ubuntu-latest
     steps:
       # Install Java 21 for JBang, the default JDK will be overridden later by the one we want to build with
